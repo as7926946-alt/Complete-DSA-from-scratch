@@ -80,28 +80,59 @@ import java.util.*;
 //     }
 // }
 
+// public class J{
+//     public static void main(String[]args){
+//        Scanner sc=new Scanner(System.in);
+//         int n=sc.nextInt();
+//         ArrayList <Integer> list=new ArrayList<>();
+//         for(int i=0;i<n;i++){
+//             list.add(sc.nextInt());
+//         }
+//         for(int i=0;i<list.size();i++){
+//              int j=i+1;
+//            while(j<list.size()){
+//                          if(list.get(i)==list.get(j)){
+//                             list.remove(j);
+//             }
+//             else{
+//                 j++;
+//             }
+//         }
+//     }
+//       for(int j=0;j<list.size();j++){
+//             System.out.print(list.get(j)+" ");
+//         }
+// }
+// }
+
+
 public class J{
-    public static void main(String[]args){
-       Scanner sc=new Scanner(System.in);
+    public static void main (String[]args){
+        Scanner sc=new Scanner(System.in);
         int n=sc.nextInt();
-        ArrayList <Integer> list=new ArrayList<>();
+        ArrayList<Integer> list=new ArrayList<>();
         for(int i=0;i<n;i++){
             list.add(sc.nextInt());
         }
-        for(int i=0;i<n;i++){
-            for(int j=0;j<n;j++){
+        boolean secondLargest=false;
+        int max=list.getFirst();
+        int sl=list.getFirst();
+        for(int i=0;i<list.size();i++){
+            if(list.get(i)>max){
+                sl=max;
+                max=list.get(i);
+                secondLargest=true;
+            }
+            else if(max > list.get(i) && (!secondLargest || list.get(i)>sl)){
+                sl=list.get(i);
+                secondLargest=true;
             }
         }
-
-        for(int j=0;j<n;j++){
-            System.out.print(list.get(j)+" ");
+        if(!secondLargest){
+            System.out.println("-1");
+        }
+        else{
+            System.out.println(sl);
         }
     }
 }
-
-// public class J{
-//     public static void main (String[]args){
-//         Scanner sc=new Scanner(System.in);
-
-//     }
-// }
